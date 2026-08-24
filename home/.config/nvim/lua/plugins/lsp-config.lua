@@ -67,6 +67,12 @@ local languages = {
 		},
 		formatters = { "isort", "black" },
 	},
+    rust = {
+        lsps = {
+            rust_analyzer = {},
+        },
+        formatters = { "rustfmt" },
+    }
 }
 
 local formatters_by_ft = {}

@@ -6,6 +6,7 @@ return {
 		"antoinemadec/FixCursorHold.nvim",
 		"nvim-treesitter/nvim-treesitter",
 		"nvim-neotest/neotest-python",
+        "rouge8/neotest-rust",
 	},
 	opts = function()
 		return {
@@ -14,6 +15,7 @@ return {
 					runner = "pytest",
 					python = { "uv", "run", "python" },
 				}),
+                require("neotest-rust"),
 			},
 		}
 	end,
