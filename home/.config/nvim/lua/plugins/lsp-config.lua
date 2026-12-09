@@ -67,12 +67,22 @@ local languages = {
 		},
 		formatters = { "isort", "black" },
 	},
-    rust = {
-        lsps = {
-            rust_analyzer = {},
-        },
-        formatters = { "rustfmt" },
-    }
+	rust = {
+		lsps = {
+			rust_analyzer = {
+				settings = {
+					["rust-analyzer"] = {
+						completion = {
+							termSearch = {
+								enable = true,
+							},
+						},
+					},
+				},
+			},
+		},
+		formatters = { "rustfmt" },
+	},
 }
 
 local formatters_by_ft = {}
@@ -114,7 +124,13 @@ return {
 			end
 		end,
 		keys = {
-			{ "K", function() vim.lsp.buf.hover() end, desc = "Look-up documentation" },
+			{
+				"K",
+				function()
+					vim.lsp.buf.hover()
+				end,
+				desc = "Look-up documentation",
+			},
 			{ "<leader>gd", vim.lsp.buf.definition, desc = "Go to definition" },
 			{ "<leader>gr", vim.lsp.buf.references, desc = "Go to references" },
 			{ "<leader>ca", vim.lsp.buf.code_action, desc = "Code actions" },
@@ -170,6 +186,11 @@ return {
 			sources = {
 				default = { "lsp", "path", "snippets", "buffer" },
 			},
+			
+			-- Use VS Code's own completion when it hosts Neovim.
+			enabled = not vim.g.vscode,
+			cmdline = { enabled = not vim.g.vscode },
+			term = { enabled = not vim.g.vscode },
 		},
 	},
 }

@@ -1,4 +1,7 @@
 if status is-interactive
+    # Set timezone
+    set -gx TZ "Europe/London"
+
     set --global fish_key_bindings fish_default_key_bindings
 
     fish_config theme choose "Dracula Official"
@@ -11,6 +14,9 @@ if status is-interactive
     if [ -e /nobackup/$USER ]
         set -gx RUSTUP_HOME /nobackup/olijohns/.rustup
         set -gx CARGO_HOME /nobackup/olijohns/.cargo
+
+        # Not /nobackup specific, but it's a good indicator we're on ADS not local
+        set -gx CODEX_SQLITE_HOME /ws/olijohns-sjc/codex-sessions
     end
 
     function refresh_vscode_ipc_hook
