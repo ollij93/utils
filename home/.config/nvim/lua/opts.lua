@@ -10,6 +10,10 @@ vim.cmd("set number")
 -- Set leader to SPACE
 vim.g.mapleader = " "
 
+-- Ignore case when searching all in lowercase
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
 -- Enable virtual text for inline warnings etc
 vim.diagnostic.config({
     virtual_text = true
